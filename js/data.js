@@ -92,6 +92,12 @@ const TORQUE_DATA = [
   { make: "Hyundai", model: "Santa Fe", nm: 130, socket: "19mm" },
   { make: "Hyundai", model: "IONIQ 5", nm: 130, socket: "19mm" },
 
+  // Isuzu
+  { make: "Isuzu", model: "D-Max", nm: 120, socket: "21mm", notes: "Pre-2020 models often specify 118 Nm — check your handbook for the exact year" },
+  { make: "Isuzu", model: "MU-X", nm: 120, socket: "21mm", notes: "Shares D-Max platform" },
+  { make: "Isuzu", model: "Trooper", nm: 118, socket: "21mm" },
+  { make: "Isuzu", model: "N-Series (NPR/NQR)", nm: 490, socket: "32-33mm", notes: "Commercial truck — heavy-duty studs, confirm against handbook for your exact model/axle" },
+
   // Jaguar
   { make: "Jaguar", model: "XE", nm: 140, socket: "17mm" },
   { make: "Jaguar", model: "XF", nm: 140, socket: "17mm" },
