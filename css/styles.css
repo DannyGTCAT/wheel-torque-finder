@@ -1,0 +1,229 @@
+:root {
+  --bg: #0f1216;
+  --bg-elevated: #171b21;
+  --card: #1c212a;
+  --text: #eef1f5;
+  --text-dim: #9aa4b2;
+  --accent: #ff8a34;
+  --accent-text: #1a1206;
+  --border: #2a303b;
+  --danger-bg: #1c2128;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f5f7;
+    --bg-elevated: #ffffff;
+    --card: #ffffff;
+    --text: #1a1d22;
+    --text-dim: #656d78;
+    --accent: #d9631a;
+    --accent-text: #ffffff;
+    --border: #e2e5ea;
+    --danger-bg: #fff4ea;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  padding-top: var(--safe-area-top);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 8px;
+}
+
+.topbar-inner h1 {
+  font-size: 1.15rem;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.unit-toggle {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  min-width: 52px;
+}
+
+.unit-toggle:active { background: var(--border); }
+
+.search-wrap {
+  padding: 0 16px 12px;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+}
+
+#searchInput:focus {
+  border-color: var(--accent);
+}
+
+.results {
+  padding: 4px 16px 24px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.group-header {
+  position: sticky;
+  top: 88px;
+  background: var(--bg);
+  padding: 14px 2px 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  z-index: 2;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+}
+
+.card-main {
+  min-width: 0;
+}
+
+.card-model {
+  font-weight: 600;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-meta {
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  margin-top: 2px;
+}
+
+.card-note {
+  color: var(--accent);
+  font-size: 0.78rem;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+.card-torque {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.torque-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.torque-unit {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 60px 20px;
+  font-size: 0.95rem;
+}
+
+.footer {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  padding: 8px 16px calc(20px + var(--safe-area-bottom));
+}
+
+.disclaimer-sheet {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: flex-end;
+  z-index: 20;
+}
+
+.disclaimer-sheet[hidden] {
+  display: none;
+}
+
+.disclaimer-card {
+  background: var(--bg-elevated);
+  width: 100%;
+  padding: 24px 20px calc(24px + var(--safe-area-bottom));
+  border-radius: 20px 20px 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.disclaimer-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.disclaimer-card p {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+
+.btn-primary {
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px;
+  border-radius: 12px;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.btn-primary:active { opacity: 0.85; }

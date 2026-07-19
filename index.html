@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12161c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Torque Finder">
+<title>Wheel Torque Finder</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>🔩 Torque Finder</h1>
+      <button id="unitToggle" class="unit-toggle" aria-label="Toggle units">Nm</button>
+    </div>
+    <div class="search-wrap">
+      <input id="searchInput" type="search" inputmode="search" autocomplete="off" autocorrect="off" spellcheck="false"
+        placeholder="Search manufacturer or model…" aria-label="Search manufacturer or model">
+    </div>
+  </header>
+
+  <main id="results" class="results"></main>
+
+  <p id="emptyState" class="empty-state" hidden>No matches. Try a different make or model.</p>
+
+  <div id="disclaimer" class="disclaimer-sheet" hidden>
+    <div class="disclaimer-card">
+      <h2>Before you tighten anything</h2>
+      <p>These torque figures are general reference values for standard road wheels. Wheel type, locking nuts and
+        vehicle variant can change the correct figure.</p>
+      <p><strong>Always confirm against your vehicle handbook</strong> and use a calibrated torque wrench.</p>
+      <button id="disclaimerOk" class="btn-primary">Got it</button>
+    </div>
+  </div>
+
+  <footer class="footer">Reference only — always verify with your vehicle handbook.</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
